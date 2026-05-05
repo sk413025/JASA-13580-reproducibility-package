@@ -1,0 +1,7 @@
+tensorflow>=2.15
+keras>=3.0
+torch>=2.0
+numpy
+scipy
+soundfile
+pyyaml

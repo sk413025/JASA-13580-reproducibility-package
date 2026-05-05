@@ -1,0 +1,37 @@
+{
+  "title": "Single-Point Optical-Vibration Sensing System for Deep-Learning-Based Stereo Sound Synthesis: Reproducibility Package",
+  "upload_type": "software",
+  "publication_date": "2026-05-05",
+  "version": "0.1.0-draft",
+  "creators": [
+    {
+      "name": "Chao, Kuo-Wei"
+    },
+    {
+      "name": "Han, Ji-Yan"
+    },
+    {
+      "name": "Chen, Jia-Wei"
+    },
+    {
+      "name": "Lin, Yi-Chieh"
+    },
+    {
+      "name": "Lai, Ying-Hui"
+    }
+  ],
+  "description": "Reproducibility package for the JASA-13580 manuscript Single-Point Optical-Vibration Sensing System for Deep-Learning-Based Stereo Sound Synthesis. This package contains the current GatedCNN model artifact bundle, inference and metric scripts, configuration, and representative example audio clips.",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/sk413025/JASA-13580-reproducibility-package",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.20036092",
+      "relation": "isIdenticalTo",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this reproducibility package, please cite the Zenodo archive."
+title: "Single-Point Optical-Vibration Sensing System for Deep-Learning-Based Stereo Sound Synthesis: Reproducibility Package"
+version: "0.1.0-draft"
+doi: "10.5281/zenodo.20036092"
+date-released: "2026-05-05"
+type: software
+authors:
+  - family-names: "Chao"
+    given-names: "Kuo-Wei"
+  - family-names: "Han"
+    given-names: "Ji-Yan"
+  - family-names: "Chen"
+    given-names: "Jia-Wei"
+  - family-names: "Lin"
+    given-names: "Yi-Chieh"
+  - family-names: "Lai"
+    given-names: "Ying-Hui"
+repository-code: "https://github.com/sk413025/JASA-13580-reproducibility-package"
+url: "https://doi.org/10.5281/zenodo.20036092"

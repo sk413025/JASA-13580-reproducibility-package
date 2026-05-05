@@ -1,0 +1,82 @@
+# Configuration used to train the GatedCNN (Route A) baseline reported in the
+# JASA reply letter (manuscript JASA-S-26-00031).
+#
+# Mirrors the PyTorch training config at:
+#   /home/sbplab/Eric Chao/GatedCNN/configs/config_jasa.yaml
+
+# --- Audio / STFT (must match exactly at inference time) ---------------------
+audio:
+  sample_rate: 16000
+
+stft:
+  n_fft: 1600        # 0.10 s @ 16 kHz; gives 801 frequency bins
+  hop_length: 400    # 0.025 s @ 16 kHz
+  win_length: 1600
+  window: hann
+  feature: log_power_spectrum     # LPS = log(|STFT|^2 + 1e-8)
+  eps: 1.0e-8
+
+# --- Model architecture (matches LDV_current.json / .hdf5) -------------------
+model:
+  freq_bins: 801                  # = n_fft // 2 + 1
+  in_channels: 1                  # mono LDV LPS, channel-last in Keras
+  out_channels: 2                 # stereo (L, R)
+  hidden_channels: 512
+  num_gated_blocks: 2             # non-residual gated CNN blocks
+  num_residual_blocks: 3          # residual gated CNN blocks
+  kernel_size: 3
+  dropout: 0.1
+  normalization: batchnorm        # axis = channel axis, epsilon = 1e-5
+  residual_form: post_gate_add    # out = BN(GLU(x)) + x   (NOT the LDV0704 form)
+  conv_axis: frequency            # conv slides over freq axis, per time frame
+
+# --- Training (used to produce LDV_current.hdf5) -----------------------------
+training:
+  optimizer: NAdam
+  learning_rate: 4.0e-4
+  weight_decay: 0.0
+  loss: mean_squared_error        # on stacked stereo LPS
+  batch_size: 2                   # GPU-memory-limited
+  gradient_accumulation: 16       # effective batch = 32 (paper used 256)
+  num_epochs: 400
+  gradient_clip: 1.0
+  use_lr_scheduler: false
+  segment_length: 16000           # 1.0 s; random crop per training sample
+  splits:
+    train: 168
+    validation: 21
+    test: 21
+
+# --- Reference results (from the trained checkpoint shipped here) ------------
+# These match the JASA-S-26-00031 reply-letter Tables verbatim.
+#
+# Convention used in the paper Tables:
+#   "SI-SDR" = SI-SDR improvement in dB
+#            = mean over utterances of [ avg_LR(SI-SDR_dB(model)) -
+#                                        avg_LR(SI-SDR_dB(LDV-baseline)) ]
+#   "NMSE"   = NMSE normalized by baseline
+#            = mean over utterances of [ avg_LR(NMSE(model) / NMSE(baseline)) ]
+# The LDV-baseline is the mono LDV input duplicated to L and R.
+# `evaluate.py` reports both this paper-convention pair and the absolute
+# numbers it is derived from.
+results:
+  best_val_mse: 7.957
+  best_val_epoch: 73
+  inside_test:                         # split == "validation" (21 utterances)
+    si_sdr_improvement_db_mean: -7.23
+    si_sdr_improvement_db_std:   8.27
+    nmse_norm_mean:              0.456
+    nmse_norm_std:               0.067
+    si_sdr_db_left_mean:        -28.55  # raw SI-SDR (model L vs ref L)
+    si_sdr_db_right_mean:       -26.72
+    nmse_left_mean:               1.049
+    nmse_right_mean:              1.062
+  outside_test:                        # split == "test" (21 utterances)
+    si_sdr_improvement_db_mean: -8.74
+    si_sdr_improvement_db_std:   9.62
+    nmse_norm_mean:              0.479
+    nmse_norm_std:               0.041
+    si_sdr_db_left_mean:        -35.78
+    si_sdr_db_right_mean:       -32.31
+    nmse_left_mean:               1.043
+    nmse_right_mean:              1.054

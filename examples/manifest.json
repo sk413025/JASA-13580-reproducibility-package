@@ -1,0 +1,24 @@
+{
+  "examples": [
+    {
+      "id": "paperbox_V_01",
+      "material": "paperbox",
+      "duration_s": 10.0
+    },
+    {
+      "id": "plastic_IE_02",
+      "material": "plastic",
+      "duration_s": 10.0
+    },
+    {
+      "id": "mac_LS_02",
+      "material": "mac",
+      "duration_s": 10.0
+    }
+  ],
+  "trim_start_sec": 30.0,
+  "trim_dur_sec": 10.0,
+  "sample_rate": 16000,
+  "source_split": "validation",
+  "source_split_json": "/home/sbplab/Eric Chao/dataset/processed/dataset_split.json"
+}
